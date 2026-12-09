@@ -7,6 +7,10 @@ Optional:
     - gateway_id
     - region
     - subnet_id
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -14,6 +18,11 @@ EOT
     gateway_id     = optional(string)
     region         = optional(string)
     subnet_id      = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
